@@ -10,6 +10,8 @@ The current project file contains the Member 1 infrastructure foundation.
 
 - [Packet Tracer project](infrastructure/EnterpriseNetwork_Part1.pkt)
 - [Infrastructure handoff and verification instructions](infrastructure/README.md)
+- [Routing configuration summary](routing/README.md)
+- [Network services: DHCP, DNS, HTTP, NAT/PAT](services/README.md)
 - [Assignment requirements](Group%20Enterprise%20Network%20Project.pdf)
 
 ## Current progress
