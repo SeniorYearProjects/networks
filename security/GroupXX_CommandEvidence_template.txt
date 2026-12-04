@@ -1,0 +1,742 @@
+==================================================
+R-HQ1
+==================================================
+
+R-HQ1>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.50  192.168.50.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.5        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  down                  down 
+Vlan1                  unassigned      YES unset  up                    down
+R-HQ1>[paste output from Packet Tracer R-HQ1]
+             ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C       10.0.0.4/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.5/32 is directly connected, GigabitEthernet0/1
+     192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+L       192.168.10.1/32 is directly connected, GigabitEthernet0/0.10
+     192.168.20.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.20.0/24 is directly connected, GigabitEthernet0/0.20
+L       192.168.20.1/32 is directly connected, GigabitEthernet0/0.20
+     192.168.30.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.30.0/24 is directly connected, GigabitEthernet0/0.30
+L       192.168.30.1/32 is directly connected, GigabitEthernet0/0.30
+
+R-HQ1>paste output from Packet Tracer R-HQ1]
+            ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:30    10.0.0.6        GigabitEthernet0/1
+R-HQ1>[paste output from Packet Tracer R-HQ1]
+             ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.10.0 0.0.0.255 area 0
+    192.168.20.0 0.0.0.255 area 0
+    192.168.30.0 0.0.0.255 area 0
+    192.168.50.0 0.0.0.255 area 0
+    10.0.0.4 0.0.0.3 area 0
+  Passive Interface(s): 
+    GigabitEthernet0/0.10
+    GigabitEthernet0/0.20
+    GigabitEthernet0/0.30
+    GigabitEthernet0/0.50
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:00:05
+    2.2.2.2              110      00:00:05
+
+R-HQ1>paste output from Packet Tracer R-HQ1]
+            ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.10.21    0212.0000.20EB           --                     Automatic
+192.168.10.22    0212.0000.20E9           --                     Automatic
+192.168.20.21    0212.0000.20ED           --                     Automatic
+192.168.20.22    0212.0000.20F1           --                     Automatic
+192.168.30.21    0212.0000.20F5           --                     Automatic
+192.168.30.22    0212.0000.20F3           --                     Automatic
+192.168.30.23    0212.0000.20EF           --                     Automatic
+R-HQ1>[paste output from Packet Tracer R-HQ1]
+             ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show access-lists
+            ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>[paste output from Packet Tracer R-HQ1]
+             ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+R-HQ1>show running-config
+           ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>[paste output from Packet Tracer R-HQ1]
+             ^
+% Invalid input detected at '^' marker.
+	
+R-HQ1>
+
+==================================================
+R-HQ2
+==================================================
+
+R-HQ2>
+R-HQ2>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     10.0.0.6        YES manual up                    up 
+GigabitEthernet0/1     10.0.0.1        YES manual up                    up 
+GigabitEthernet0/2     203.0.113.2     YES manual up                    up 
+Vlan1                  unassigned      YES unset  up                    down
+R-HQ2> 
+R-HQ2>
+R-HQ2>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.1/32 is directly connected, GigabitEthernet0/1
+C       10.0.0.4/30 is directly connected, GigabitEthernet0/0
+L       10.0.0.6/32 is directly connected, GigabitEthernet0/0
+O    192.168.10.0/24 [110/2] via 10.0.0.5, 00:01:50, GigabitEthernet0/0
+O    192.168.20.0/24 [110/2] via 10.0.0.5, 00:01:50, GigabitEthernet0/0
+O    192.168.30.0/24 [110/2] via 10.0.0.5, 00:01:50, GigabitEthernet0/0
+O    192.168.50.0/24 [110/2] via 10.0.0.5, 00:01:50, GigabitEthernet0/0
+O    192.168.60.0/24 [110/2] via 10.0.0.2, 00:01:50, GigabitEthernet0/1
+O    192.168.70.0/24 [110/2] via 10.0.0.2, 00:01:50, GigabitEthernet0/1
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L       203.0.113.2/32 is directly connected, GigabitEthernet0/2
+S*   0.0.0.0/0 [1/0] via 203.0.113.1
+
+R-HQ2>
+R-HQ2>
+R-HQ2>show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   FULL/BDR        00:00:39    10.0.0.5        GigabitEthernet0/0
+3.3.3.3           1   FULL/DR         00:00:39    10.0.0.2        GigabitEthernet0/1
+R-HQ2> 
+R-HQ2>
+R-HQ2>show ip protocols
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 2.2.2.2
+  It is an autonomous system boundary router
+  Redistributing External Routes from,
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.0.4 0.0.0.3 area 0
+    10.0.0.0 0.0.0.3 area 0
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:01:56
+    2.2.2.2              110      00:01:56
+    3.3.3.3              110      00:02:01
+  Distance: (default is 110)
+
+R-HQ2> 
+R-HQ2>
+R-HQ2>show ip nat translations
+R-HQ2> 
+R-HQ2>
+R-HQ2>show ip nat statistics
+Total translations: 0 (0 static, 0 dynamic, 0 extended)
+Outside Interfaces: GigabitEthernet0/2
+Inside Interfaces: GigabitEthernet0/0 , GigabitEthernet0/1
+Hits: 0  Misses: 0
+Expired translations: 0
+Dynamic mappings:
+R-HQ2> 
+R-HQ2>
+R-HQ2>show access-lists
+            ^
+% Invalid input detected at '^' marker.
+	
+R-HQ2> 
+R-HQ2>
+R-HQ2>show running-config
+           ^
+% Invalid input detected at '^' marker.
+
+
+==================================================
+R-BR1
+==================================================
+R-BR1>show ip
+R-BR1>show ip interface b
+R-BR1>show ip interface brief 
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES unset  up                    up 
+GigabitEthernet0/0.60  192.168.60.1    YES manual up                    up 
+GigabitEthernet0/0.70  192.168.70.1    YES manual up                    up 
+GigabitEthernet0/1     10.0.0.2        YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  down                  down 
+Vlan1                  unassigned      YES unset  up                    down
+R-BR1>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.0.0.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.2/32 is directly connected, GigabitEthernet0/1
+O       10.0.0.4/30 [110/2] via 10.0.0.1, 00:15:38, GigabitEthernet0/1
+O    192.168.10.0/24 [110/3] via 10.0.0.1, 00:15:38, GigabitEthernet0/1
+O    192.168.20.0/24 [110/3] via 10.0.0.1, 00:15:38, GigabitEthernet0/1
+O    192.168.30.0/24 [110/3] via 10.0.0.1, 00:15:38, GigabitEthernet0/1
+O    192.168.50.0/24 [110/3] via 10.0.0.1, 00:15:38, GigabitEthernet0/1
+     192.168.60.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.60.0/24 is directly connected, GigabitEthernet0/0.60
+L       192.168.60.1/32 is directly connected, GigabitEthernet0/0.60
+     192.168.70.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.70.0/24 is directly connected, GigabitEthernet0/0.70
+L       192.168.70.1/32 is directly connected, GigabitEthernet0/0.70
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.1, 00:15:48, GigabitEthernet0/1
+
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>
+R-BR1>show ospf nei
+R-BR1>show ospf neig
+R-BR1>show ospf nie
+R-BR1>show ospf neighbhor
+           ^
+% Invalid input detected at '^' marker.
+	
+R-BR1>show ip os
+R-BR1>show ip ospf n
+R-BR1>show ip ospf neighbor 
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/BDR        00:00:30    10.0.0.1        GigabitEthernet0/1
+R-BR1>show ip pr
+R-BR1>show ip protocols 
+
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set 
+  Incoming update filter list for all interfaces is not set 
+  Router ID 3.3.3.3
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.60.0 0.0.0.255 area 0
+    192.168.70.0 0.0.0.255 area 0
+    10.0.0.0 0.0.0.3 area 0
+  Passive Interface(s): 
+    GigabitEthernet0/0.60
+    GigabitEthernet0/0.70
+  Routing Information Sources:  
+    Gateway         Distance      Last Update 
+    1.1.1.1              110      00:16:46
+    2.2.2.2              110      00:16:46
+    3.3.3.3              110      00:16:51
+  Distance: (default is 110)
+
+R-BR1>show ip bin
+R-BR1>show ip binding
+               ^
+% Invalid input detected at '^' marker.
+	
+R-BR1>show ip dhcp
+% Incomplete command.
+R-BR1>show ip dhcp b
+R-BR1>show ip dhcp binding 
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+192.168.60.22    0212.0000.20FB           --                     Automatic
+192.168.60.21    0212.0000.20FD           --                     Automatic
+192.168.70.21    0212.0000.2101           --                     Automatic
+192.168.70.22    0212.0000.20FF           --                     Automatic
+R-BR1>show access-
+R-BR1>show access-lis
+R-BR1>show access-lists
+            ^
+% Invalid input detected at '^' marker.
+	
+R-BR1>show runn
+R-BR1>show runn
+03:20:46: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Dead timer expired
+
+03:20:46: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from FULL to DOWN, Neighbor Down: Interface down or detached
+show run
+03:20:51: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+show running-config
+           ^
+% Invalid input detected at '^' marker.
+	
+R-BR1>
+
+	
+
+==================================================
+R-ISP
+==================================================
+
+
+R-ISP>show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     203.0.113.1     YES manual up                    up 
+GigabitEthernet0/1     198.51.100.1    YES manual up                    up 
+GigabitEthernet0/2     unassigned      YES unset  down                  down 
+Vlan1                  unassigned      YES unset  up                    down
+R-ISP> 
+R-ISP>
+R-ISP>show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/24 is directly connected, GigabitEthernet0/1
+L       198.51.100.1/32 is directly connected, GigabitEthernet0/1
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/0
+L       203.0.113.1/32 is directly connected, GigabitEthernet0/0
+
+R-ISP> 
+R-ISP>
+R-ISP>show ip protocols
+R-ISP> 
+R-ISP>
+R-ISP>show running-config
+           ^
+% Invalid input detected at '^' marker.
+	
+R-ISP> 
+
+
+==================================================
+SW-HQ1
+==================================================
+
+SW-HQ1>
+SW-HQ1>show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/6, Fa0/7, Fa0/8, Fa0/9
+                                                Fa0/10, Fa0/11, Fa0/12, Fa0/13
+                                                Fa0/14, Fa0/15, Fa0/16, Fa0/17
+                                                Fa0/18, Fa0/19, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+10   ADMIN                            active    Fa0/1, Fa0/2, Fa0/5
+20   ENGINEERING                      active    Fa0/3
+30   IT                               active    Fa0/4
+50   SERVERS                          active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+SW-HQ1> 
+SW-HQ1>
+SW-HQ1>show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Gig0/2      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50
+Gig0/2      10,20,30,50
+
+SW-HQ1> 
+SW-HQ1>
+SW-HQ1>show interfaces status
+                        ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ1> 
+SW-HQ1>
+SW-HQ1>show mac address-table dynamic
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0212.0000.2001    DYNAMIC      Gig0/1
+   1    0212.0000.2065    DYNAMIC      Gig0/2
+  10    0212.0000.2001    DYNAMIC      Gig0/1
+  20    0212.0000.2001    DYNAMIC      Gig0/1
+  30    0212.0000.2001    DYNAMIC      Gig0/1
+  50    0212.0000.2001    DYNAMIC      Gig0/1
+SW-HQ1> 
+SW-HQ1>
+SW-HQ1>show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
+SW-HQ2       Gig 0/2          165            S       2960        Gig 0/1
+R-HQ1        Gig 0/1          165            R       C2900       Gig 0/0
+R-HQ1        Gig 0/1          165            R       C2900       Gig 0/0.10
+R-HQ1        Gig 0/1          165            R       C2900       Gig 0/0.20
+R-HQ1        Gig 0/1          165            R       C2900       Gig 0/0.30
+R-HQ1        Gig 0/1          165            R       C2900       Gig 0/0.50
+SW-HQ1> 
+SW-HQ1>
+SW-HQ1>show running-config
+            ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ1>
+SW-HQ1>
+ 
+
+
+==================================================
+SW-HQ2
+==================================================
+
+SW-HQ2>show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/2
+10   ADMIN                            active    
+20   ENGINEERING                      active    Fa0/1
+30   IT                               active    Fa0/2, Fa0/3
+50   SERVERS                          active    Fa0/4
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+SW-HQ2>show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      10,20,30,50
+
+Port        Vlans allowed and active in management domain
+Gig0/1      10,20,30,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      10,20,30,50
+
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+SW-HQ2>show interfaces status
+                        ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+SW-HQ2>show mac address-table dynamic
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0212.0000.2032    DYNAMIC      Gig0/1
+  10    0212.0000.2032    DYNAMIC      Gig0/1
+  20    0212.0000.2032    DYNAMIC      Gig0/1
+  30    0212.0000.2032    DYNAMIC      Gig0/1
+  50    0212.0000.2032    DYNAMIC      Gig0/1
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+SW-HQ2>show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
+SW-HQ1       Gig 0/1          123            S       2960        Gig 0/2
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+SW-HQ2>show running-config
+            ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>[paste output from Packet Tracer SW-HQ2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-HQ2>
+
+
+==================================================
+SW-BR1
+==================================================
+
+SW-BR1>
+SW-BR1>show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Fa0/24
+60   BRANCH-STAFF                     active    Fa0/1, Fa0/2
+70   BRANCH-STUDENTS                  active    
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+Gig0/2      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      60,70
+Gig0/2      60,70
+
+Port        Vlans allowed and active in management domain
+Gig0/1      60,70
+Gig0/2      60,70
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      60,70
+Gig0/2      60,70
+
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>show interfaces status
+                        ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>show mac address-table dynamic
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0212.0000.200d    DYNAMIC      Gig0/1
+   1    0212.0000.20cd    DYNAMIC      Gig0/2
+  60    0212.0000.200d    DYNAMIC      Gig0/1
+  70    0212.0000.200d    DYNAMIC      Gig0/1
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
+R-BR1        Gig 0/1          152            R       C2900       Gig 0/0
+R-BR1        Gig 0/1          152            R       C2900       Gig 0/0.60
+R-BR1        Gig 0/1          152            R       C2900       Gig 0/0.70
+SW-BR2       Gig 0/2          152            S       2960        Gig 0/1
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>show running-config
+            ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>[paste output from Packet Tracer SW-BR1]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR1>
+SW-BR1>
+
+==================================================
+SW-BR2
+==================================================
+
+SW-BR2>
+SW-BR2>show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Fa0/24, Gig0/2
+60   BRANCH-STAFF                     active    
+70   BRANCH-STUDENTS                  active    Fa0/1, Fa0/2
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gig0/1      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig0/1      60,70
+
+Port        Vlans allowed and active in management domain
+Gig0/1      60,70
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig0/1      60,70
+
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>show interfaces status
+                        ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>show mac address-table dynamic
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+
+   1    0212.0000.209a    DYNAMIC      Gig0/1
+  60    0212.0000.209a    DYNAMIC      Gig0/1
+  70    0212.0000.209a    DYNAMIC      Gig0/1
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
+SW-BR1       Gig 0/1          124            S       2960        Gig 0/2
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>show running-config
+            ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>[paste output from Packet Tracer SW-BR2]
+              ^
+% Invalid input detected at '^' marker.
+	
+SW-BR2>
+SW-BR2>
