@@ -1,36 +1,56 @@
 ==================================================
 STEP 1: PASTE INTO R-BR1 CLI
 ==================================================
-enable
-configure terminal
-ip access-list extended ACL-BRANCH-STUDENTS
- permit udp any any eq bootps
- deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
- permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
- permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
- permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
- permit ip 192.168.70.0 0.0.0.255 any
- exit
-interface GigabitEthernet0/0.70
- ip access-group ACL-BRANCH-STUDENTS in
- exit
-end
-write memory
+
+R-BR1>
+R-BR1>
+R-BR1>
+03:39:05: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/1 from LOADING to FULL, Loading Done
+
+R-BR1>enable
+R-BR1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-BR1(config)#ip access-list extended ACL-BRANCH-STUDENTS
+R-BR1(config-ext-nacl)# permit udp any any eq bootps
+R-BR1(config-ext-nacl)# deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+R-BR1(config-ext-nacl)# permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
+R-BR1(config-ext-nacl)# permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+R-BR1(config-ext-nacl)# permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
+R-BR1(config-ext-nacl)# permit ip 192.168.70.0 0.0.0.255 any
+R-BR1(config-ext-nacl)# exit
+R-BR1(config)#interface GigabitEthernet0/0.70
+R-BR1(config-subif)# ip access-group ACL-BRANCH-STUDENTS in
+R-BR1(config-subif)# exit
+R-BR1(config)#end
+R-BR1#write memory
+%SYS-5-CONFIG_I: Configured from console by console
+
+Building configuration...
+[OK]
+R-BR1#
+R-BR1#
 
 
 ==================================================
 STEP 2: PASTE INTO R-HQ1 CLI
 ==================================================
-enable
-configure terminal
-ip access-list extended ACL-ENGINEERING
- permit udp any any eq bootps
- deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www
- permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
- permit ip 192.168.20.0 0.0.0.255 any
- exit
-interface GigabitEthernet0/0.20
- ip access-group ACL-ENGINEERING in
- exit
-end
-write memory
+R-HQ1>enable
+R-HQ1#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-HQ1(config)#ip access-list extended ACL-ENGINEERING
+R-HQ1(config-ext-nacl)# permit udp any any eq bootps
+R-HQ1(config-ext-nacl)# deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www
+R-HQ1(config-ext-nacl)# permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+R-HQ1(config-ext-nacl)# permit ip 192.168.20.0 0.0.0.255 any
+R-HQ1(config-ext-nacl)# exit
+R-HQ1(config)#interface GigabitEthernet0/0.20
+R-HQ1(config-subif)# ip access-group ACL-ENGINEERING in
+R-HQ1(config-subif)# exit
+R-HQ1(config)#end
+R-HQ1#write memory
+%SYS-5-CONFIG_I: Configured from console by console
+
+Building configuration...
+[OK]
+R-HQ1#
+R-HQ1#
