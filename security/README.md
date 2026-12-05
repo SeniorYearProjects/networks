@@ -78,22 +78,22 @@ Confirm both PCs obtain valid `.21+` IP addresses, gateways, and DNS (`192.168.5
 
 | # | Source | Destination | Expected | Test Method | Result |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `ADMIN` (`HQ-PC1`) | `ENGINEERING` (`HQ-PC3`) | **PASS** | `ping` | ☐ |
-| 2 | `ADMIN` (`HQ-PC1`) | `IT` (`HQ-PC4`) | **PASS** | `ping` | ☐ |
-| 3 | `ADMIN` (`HQ-PC1`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ☐ |
-| 4 | `ENGINEERING` (`HQ-PC3`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` | ☐ |
-| 5 | `ENGINEERING` (`HQ-PC3`) | `IT` (`HQ-PC4`) | **PASS** | `ping` | ☐ |
-| 6 | `ENGINEERING` (`HQ-PC3`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ☐ |
-| 7 | `IT` (`HQ-PC4`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` | ☐ |
-| 8 | `IT` (`HQ-PC4`) | `ENGINEERING` (`HQ-PC3`) | **PASS** | `ping` | ☐ |
-| 9 | `IT` (`HQ-PC4`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ☐ |
-| 10 | `BRANCH-STAFF` (`BR-PC1`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` & Browser `http://www.admin.local` | ☐ |
-| 11 | `BRANCH-STAFF` (`BR-PC1`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ☐ |
-| 12 | `BRANCH-STUDENTS` (`BR-PC3`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **FAIL** | `ping` & Browser `http://192.168.10.10` | ☐ |
-| 13 | `BRANCH-STUDENTS` (`BR-PC3`) | `SERVER` (`192.168.50.10`) | **PASS** | Browser `http://www.cmps301.local` & `ping` | ☐ |
-| 14 | `BRANCH-STUDENTS` (`BR-PC3`) | `DNS` (`192.168.50.10`) | **PASS** | `nslookup www.cmps301.local` | ☐ |
-| 15 | `BRANCH-STUDENTS` (`BR-PC3`) | `INTERNET-SERVER` (`198.51.100.10`) | **PASS** | Browser `http://198.51.100.10` & `ping` | ☐ |
-| 16 | `ENGINEERING` (`HQ-PC3`) | `ADMIN` using HTTP (`192.168.10.10`) | **FAIL** | Browser `http://www.admin.local` | ☐ |
+| 1 | `ADMIN` (`HQ-PC1`) | `ENGINEERING` (`HQ-PC3`) | **PASS** | `ping` | ✅ PASS |
+| 2 | `ADMIN` (`HQ-PC1`) | `IT` (`HQ-PC4`) | **PASS** | `ping` | ✅ PASS |
+| 3 | `ADMIN` (`HQ-PC1`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ✅ PASS |
+| 4 | `ENGINEERING` (`HQ-PC3`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` | ✅ PASS |
+| 5 | `ENGINEERING` (`HQ-PC3`) | `IT` (`HQ-PC4`) | **PASS** | `ping` | ✅ PASS |
+| 6 | `ENGINEERING` (`HQ-PC3`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ✅ PASS |
+| 7 | `IT` (`HQ-PC4`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` | ✅ PASS |
+| 8 | `IT` (`HQ-PC4`) | `ENGINEERING` (`HQ-PC3`) | **PASS** | `ping` | ✅ PASS |
+| 9 | `IT` (`HQ-PC4`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ✅ PASS |
+| 10 | `BRANCH-STAFF` (`BR-PC1`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **PASS** | `ping` & Browser `http://www.admin.local` | ✅ PASS |
+| 11 | `BRANCH-STAFF` (`BR-PC1`) | `SERVER` (`192.168.50.10`) | **PASS** | `ping` & Browser `http://www.cmps301.local` | ✅ PASS |
+| 12 | `BRANCH-STUDENTS` (`BR-PC3`) | `ADMIN` (`HQ-PC1` / `192.168.10.10`) | **FAIL** | `ping` & Browser `http://192.168.10.10` | ✅ FAIL (Blocked as expected) |
+| 13 | `BRANCH-STUDENTS` (`BR-PC3`) | `SERVER` (`192.168.50.10`) | **PASS** | Browser `http://www.cmps301.local` & `ping` | ✅ PASS |
+| 14 | `BRANCH-STUDENTS` (`BR-PC3`) | `DNS` (`192.168.50.10`) | **PASS** | `nslookup www.cmps301.local` | ✅ PASS |
+| 15 | `BRANCH-STUDENTS` (`BR-PC3`) | `INTERNET-SERVER` (`198.51.100.10`) | **PASS** | Browser `http://198.51.100.10` & `ping` | ✅ PASS |
+| 16 | `ENGINEERING` (`HQ-PC3`) | `ADMIN` using HTTP (`192.168.10.10`) | **FAIL** | Browser `http://www.admin.local` | ✅ FAIL (Blocked as expected) |
 
 ### 4. Inspect ACL Hit Counters
 After running the tests above, run on `R-BR1` and `R-HQ1`:
