@@ -1,7 +1,6 @@
 ==================================================
 R-HQ1
 ==================================================
-R-HQ1#
 R-HQ1#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 GigabitEthernet0/0     unassigned      YES unset  up                    up 
@@ -12,6 +11,7 @@ GigabitEthernet0/0.50  192.168.50.1    YES manual up                    up
 GigabitEthernet0/1     10.0.0.5        YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES unset  down                  down 
 Vlan1                  unassigned      YES unset  up                    down
+
 R-HQ1#show ip route
 Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
@@ -24,7 +24,7 @@ Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
 Gateway of last resort is 10.0.0.6 to network 0.0.0.0
 
      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
-O       10.0.0.0/30 [110/2] via 10.0.0.6, 00:40:36, GigabitEthernet0/1
+O       10.0.0.0/30 [110/2] via 10.0.0.6, 01:00:56, GigabitEthernet0/1
 C       10.0.0.4/30 is directly connected, GigabitEthernet0/1
 L       10.0.0.5/32 is directly connected, GigabitEthernet0/1
      192.168.10.0/24 is variably subnetted, 2 subnets, 2 masks
@@ -39,15 +39,16 @@ L       192.168.30.1/32 is directly connected, GigabitEthernet0/0.30
      192.168.50.0/24 is variably subnetted, 2 subnets, 2 masks
 C       192.168.50.0/24 is directly connected, GigabitEthernet0/0.50
 L       192.168.50.1/32 is directly connected, GigabitEthernet0/0.50
-O    192.168.60.0/24 [110/3] via 10.0.0.6, 00:40:36, GigabitEthernet0/1
-O    192.168.70.0/24 [110/3] via 10.0.0.6, 00:40:36, GigabitEthernet0/1
-O*E2 0.0.0.0/0 [110/1] via 10.0.0.6, 00:40:36, GigabitEthernet0/1
+O    192.168.60.0/24 [110/3] via 10.0.0.6, 01:00:56, GigabitEthernet0/1
+O    192.168.70.0/24 [110/3] via 10.0.0.6, 01:00:56, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.6, 01:00:56, GigabitEthernet0/1
 
-R-HQ1>show ip ospf neighbor
+R-HQ1#show ip ospf neighbor
 
 
 Neighbor ID     Pri   State           Dead Time   Address         Interface
 2.2.2.2           1   FULL/DR         00:00:34    10.0.0.6        GigabitEthernet0/1
+
 R-HQ1#show ip protocols
 
 Routing Protocol is "ospf 1"
@@ -69,26 +70,28 @@ Routing Protocol is "ospf 1"
     GigabitEthernet0/0.50
   Routing Information Sources:  
     Gateway         Distance      Last Update 
-    1.1.1.1              110      00:04:30
-    2.2.2.2              110      00:04:30
+    1.1.1.1              110      00:00:52
+    2.2.2.2              110      00:00:53
+    3.3.3.3              110      00:00:58
+  Distance: (default is 110)
 
-R-HQ1>show ip dhcp binding
+R-HQ1#show ip dhcp binding
 IP address       Client-ID/              Lease expiration        Type
                  Hardware address
-192.168.10.21    0212.0000.20E9           --                     Automatic
-192.168.10.22    0212.0000.20EB           --                     Automatic
-192.168.20.21    0212.0000.20F1           --                     Automatic
-192.168.20.22    0212.0000.20ED           --                     Automatic
-192.168.30.23    0212.0000.20F3           --                     Automatic
-192.168.30.22    0212.0000.20EF           --                     Automatic
-192.168.30.21    0212.0000.20F5           --                     Automatic
+192.168.10.22    0212.0000.20E9           --                     Automatic
+192.168.10.21    0212.0000.20EB           --                     Automatic
+192.168.20.21    0212.0000.20ED           --                     Automatic
+192.168.20.22    0212.0000.20F1           --                     Automatic
+192.168.30.21    0212.0000.20EF           --                     Automatic
+192.168.30.22    0212.0000.20F3           --                     Automatic
+192.168.30.23    0212.0000.20F5           --                     Automatic
 
 R-HQ1#show access-lists
 Extended IP access list ACL-ENGINEERING
-    10 permit udp any any eq bootps
-    20 deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www (78 match(es))
-    30 permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 (7 match(es))
-    40 permit ip 192.168.20.0 0.0.0.255 any (29 match(es))
+    10 permit udp any any eq bootps (10 match(es))
+    20 deny tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 eq www (24 match(es))
+    30 permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 (17 match(es))
+    40 permit ip 192.168.20.0 0.0.0.255 any (25 match(es))
 
 R-HQ1#show running-config
 Building configuration...
@@ -232,25 +235,16 @@ line vty 0 4
 !
 end
 
-
-R-HQ1#
-R-HQ1#
-R-HQ1#
-R-HQ1#
-R-HQ1#
-
-
 ==================================================
 R-HQ2
 ==================================================
-R-HQ2>
-R-HQ2>enable
 R-HQ2#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 GigabitEthernet0/0     10.0.0.6        YES manual up                    up 
 GigabitEthernet0/1     10.0.0.1        YES manual up                    up 
 GigabitEthernet0/2     203.0.113.2     YES manual up                    up 
 Vlan1                  unassigned      YES unset  up                    down
+
 R-HQ2#show ip route
 Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
@@ -267,12 +261,12 @@ C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
 L       10.0.0.1/32 is directly connected, GigabitEthernet0/1
 C       10.0.0.4/30 is directly connected, GigabitEthernet0/0
 L       10.0.0.6/32 is directly connected, GigabitEthernet0/0
-O    192.168.10.0/24 [110/2] via 10.0.0.5, 00:41:46, GigabitEthernet0/0
-O    192.168.20.0/24 [110/2] via 10.0.0.5, 00:41:46, GigabitEthernet0/0
-O    192.168.30.0/24 [110/2] via 10.0.0.5, 00:41:46, GigabitEthernet0/0
-O    192.168.50.0/24 [110/2] via 10.0.0.5, 00:41:46, GigabitEthernet0/0
-O    192.168.60.0/24 [110/2] via 10.0.0.2, 00:41:46, GigabitEthernet0/1
-O    192.168.70.0/24 [110/2] via 10.0.0.2, 00:41:46, GigabitEthernet0/1
+O    192.168.10.0/24 [110/2] via 10.0.0.5, 01:00:56, GigabitEthernet0/0
+O    192.168.20.0/24 [110/2] via 10.0.0.5, 01:00:56, GigabitEthernet0/0
+O    192.168.30.0/24 [110/2] via 10.0.0.5, 01:00:56, GigabitEthernet0/0
+O    192.168.50.0/24 [110/2] via 10.0.0.5, 01:00:56, GigabitEthernet0/0
+O    192.168.60.0/24 [110/2] via 10.0.0.2, 01:00:56, GigabitEthernet0/1
+O    192.168.70.0/24 [110/2] via 10.0.0.2, 01:00:56, GigabitEthernet0/1
      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
 C       203.0.113.0/30 is directly connected, GigabitEthernet0/2
 L       203.0.113.2/32 is directly connected, GigabitEthernet0/2
@@ -282,8 +276,9 @@ R-HQ2#show ip ospf neighbor
 
 
 Neighbor ID     Pri   State           Dead Time   Address         Interface
-1.1.1.1           1   FULL/BDR        00:00:34    10.0.0.5        GigabitEthernet0/0
 3.3.3.3           1   FULL/DR         00:00:34    10.0.0.2        GigabitEthernet0/1
+1.1.1.1           1   FULL/BDR        00:00:34    10.0.0.5        GigabitEthernet0/0
+
 R-HQ2#show ip protocols
 
 Routing Protocol is "ospf 1"
@@ -299,30 +294,36 @@ Routing Protocol is "ospf 1"
     10.0.0.0 0.0.0.3 area 0
   Routing Information Sources:  
     Gateway         Distance      Last Update 
-    1.1.1.1              110      00:05:39
-    2.2.2.2              110      00:05:39
-    3.3.3.3              110      00:05:44
+    1.1.1.1              110      00:00:52
+    2.2.2.2              110      00:00:52
+    3.3.3.3              110      00:00:57
   Distance: (default is 110)
+
+R-HQ2#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
 
 R-HQ2#show ip nat translations
 Pro  Inside global     Inside local       Outside local      Outside global
-tcp 203.0.113.2:1027   192.168.70.21:1027 198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1024   192.168.10.22:1026 198.51.100.10:80   198.51.100.10:80
+tcp 203.0.113.2:1026   192.168.70.21:1026 198.51.100.10:80   198.51.100.10:80
 
 R-HQ2#show ip nat statistics
-Total translations: 1 (0 static, 1 dynamic, 1 extended)
+Total translations: 2 (0 static, 2 dynamic, 2 extended)
 Outside Interfaces: GigabitEthernet0/2
 Inside Interfaces: GigabitEthernet0/0 , GigabitEthernet0/1
-Hits: 9  Misses: 5
-Expired translations: 4
+Hits: 18  Misses: 8
+Expired translations: 6
 Dynamic mappings:
+
 R-HQ2#show access-lists
 Standard IP access list 1
-    10 permit 192.168.10.0 0.0.0.255
+    10 permit 192.168.10.0 0.0.0.255 (2 match(es))
     20 permit 192.168.20.0 0.0.0.255
     30 permit 192.168.30.0 0.0.0.255
     40 permit 192.168.50.0 0.0.0.255
     50 permit 192.168.60.0 0.0.0.255
-    60 permit 192.168.70.0 0.0.0.255
+    60 permit 192.168.70.0 0.0.0.255 (14 match(es))
 
 R-HQ2#show running-config
 Building configuration...
@@ -431,19 +432,9 @@ line vty 0 4
 !
 end
 
-
-R-HQ2#
-R-HQ2#
-R-HQ2#
-R-HQ2#
-R-HQ2#
-R-HQ2#
-
-
 ==================================================
 R-BR1
 ==================================================
-R-BR1#enable
 R-BR1#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 GigabitEthernet0/0     unassigned      YES unset  up                    up 
@@ -452,6 +443,7 @@ GigabitEthernet0/0.70  192.168.70.1    YES manual up                    up
 GigabitEthernet0/1     10.0.0.2        YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES unset  down                  down 
 Vlan1                  unassigned      YES unset  up                    down
+
 R-BR1#show ip route
 Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
@@ -466,24 +458,25 @@ Gateway of last resort is 10.0.0.1 to network 0.0.0.0
      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks
 C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
 L       10.0.0.2/32 is directly connected, GigabitEthernet0/1
-O       10.0.0.4/30 [110/2] via 10.0.0.1, 00:42:58, GigabitEthernet0/1
-O    192.168.10.0/24 [110/3] via 10.0.0.1, 00:42:58, GigabitEthernet0/1
-O    192.168.20.0/24 [110/3] via 10.0.0.1, 00:42:58, GigabitEthernet0/1
-O    192.168.30.0/24 [110/3] via 10.0.0.1, 00:42:58, GigabitEthernet0/1
-O    192.168.50.0/24 [110/3] via 10.0.0.1, 00:42:58, GigabitEthernet0/1
+O       10.0.0.4/30 [110/2] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
+O    192.168.10.0/24 [110/3] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
+O    192.168.20.0/24 [110/3] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
+O    192.168.30.0/24 [110/3] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
+O    192.168.50.0/24 [110/3] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
      192.168.60.0/24 is variably subnetted, 2 subnets, 2 masks
 C       192.168.60.0/24 is directly connected, GigabitEthernet0/0.60
 L       192.168.60.1/32 is directly connected, GigabitEthernet0/0.60
      192.168.70.0/24 is variably subnetted, 2 subnets, 2 masks
 C       192.168.70.0/24 is directly connected, GigabitEthernet0/0.70
 L       192.168.70.1/32 is directly connected, GigabitEthernet0/0.70
-O*E2 0.0.0.0/0 [110/1] via 10.0.0.1, 00:43:08, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.0.0.1, 01:00:51, GigabitEthernet0/1
 
 R-BR1#show ip ospf neighbor
 
 
 Neighbor ID     Pri   State           Dead Time   Address         Interface
-2.2.2.2           1   FULL/BDR        00:00:36    10.0.0.1        GigabitEthernet0/1
+2.2.2.2           1   FULL/BDR        00:00:34    10.0.0.1        GigabitEthernet0/1
+
 R-BR1#show ip protocols
 
 Routing Protocol is "ospf 1"
@@ -501,9 +494,9 @@ Routing Protocol is "ospf 1"
     GigabitEthernet0/0.70
   Routing Information Sources:  
     Gateway         Distance      Last Update 
-    1.1.1.1              110      00:07:07
-    2.2.2.2              110      00:07:07
-    3.3.3.3              110      00:07:12
+    1.1.1.1              110      00:00:52
+    2.2.2.2              110      00:00:53
+    3.3.3.3              110      00:00:57
   Distance: (default is 110)
 
 R-BR1#show ip dhcp binding
@@ -511,19 +504,18 @@ IP address       Client-ID/              Lease expiration        Type
                  Hardware address
 192.168.60.21    0212.0000.20FB           --                     Automatic
 192.168.60.22    0212.0000.20FD           --                     Automatic
-192.168.70.22    0212.0000.2101           --                     Automatic
 192.168.70.21    0212.0000.20FF           --                     Automatic
+192.168.70.22    0212.0000.2101           --                     Automatic
+
 R-BR1#show access-lists
 Extended IP access list ACL-BRANCH-STUDENTS
-    10 permit udp any any eq bootps
-    20 deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255 (16 match(es))
+    10 deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255 (24 match(es))
+    20 permit udp any any eq bootps (10 match(es))
     30 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www (5 match(es))
-    40 permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain (2 match(es))
+    40 permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain (5 match(es))
     50 permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
-    60 permit ip 192.168.70.0 0.0.0.255 any (13 match(es))
+    60 permit ip 192.168.70.0 0.0.0.255 any (17 match(es))
 
-R-BR1#
-R-BR1#
 R-BR1#show running-config
 Building configuration...
 
@@ -627,8 +619,8 @@ ip flow-export version 9
 !
 !
 ip access-list extended ACL-BRANCH-STUDENTS
- permit udp any any eq bootps
  deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit udp any any eq bootps
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
  permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
@@ -649,24 +641,16 @@ line vty 0 4
 !
 end
 
-
-R-BR1#
-R-BR1#
-R-BR1#
-R-BR1#
-
-
 ==================================================
 R-ISP
 ==================================================
-R-ISP>
-R-ISP>enable
 R-ISP#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 GigabitEthernet0/0     203.0.113.1     YES manual up                    up 
 GigabitEthernet0/1     198.51.100.1    YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES unset  down                  down 
 Vlan1                  unassigned      YES unset  up                    down
+
 R-ISP#show ip route
 Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
        D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
@@ -685,7 +669,19 @@ L       198.51.100.1/32 is directly connected, GigabitEthernet0/1
 C       203.0.113.0/30 is directly connected, GigabitEthernet0/0
 L       203.0.113.1/32 is directly connected, GigabitEthernet0/0
 
+R-ISP#show ip ospf neighbor
+
+
 R-ISP#show ip protocols
+
+
+R-ISP#show ip dhcp binding
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address
+
+R-ISP#show access-lists
+
+
 R-ISP#show running-config
 Building configuration...
 
@@ -774,20 +770,9 @@ line vty 0 4
 !
 end
 
-
-R-ISP#
-R-ISP#
-
-
 ==================================================
 SW-HQ1
 ==================================================
-SW-HQ1>
-SW-HQ1>
-SW-HQ1>
-SW-HQ1>
-SW-HQ1>
-SW-HQ1>enable
 SW-HQ1#show vlan brief
 
 VLAN Name                             Status    Ports
@@ -804,7 +789,8 @@ VLAN Name                             Status    Ports
 1002 fddi-default                     active    
 1003 token-ring-default               active    
 1004 fddinet-default                  active    
-1005 trnet-default                    active    
+1005 trnet-default                    active
+
 SW-HQ1#show interfaces trunk
 Port        Mode         Encapsulation  Status        Native vlan
 Gig0/1      on           802.1q         trunking      1
@@ -822,7 +808,7 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Gig0/1      10,20,30,50
 Gig0/2      10,20,30,50
 
-SW-HQ1>show ip interface brief
+SW-HQ1#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 FastEthernet0/1        unassigned      YES manual up                    up 
 FastEthernet0/2        unassigned      YES manual up                    up 
@@ -851,7 +837,8 @@ FastEthernet0/24       unassigned      YES manual down                  down
 GigabitEthernet0/1     unassigned      YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES manual up                    up 
 Vlan1                  unassigned      YES manual administratively down down
-SW-HQ1>show mac address-table dynamic
+
+SW-HQ1#show mac address-table dynamic
           Mac Address Table
 -------------------------------------------
 
@@ -861,19 +848,26 @@ Vlan    Mac Address       Type        Ports
    1    0212.0000.2001    DYNAMIC      Gig0/1
    1    0212.0000.2065    DYNAMIC      Gig0/2
   10    0212.0000.2001    DYNAMIC      Gig0/1
+  10    0212.0000.20e9    DYNAMIC      Fa0/1
+  10    0212.0000.20eb    DYNAMIC      Fa0/2
+  10    0212.0000.20f7    DYNAMIC      Fa0/5
   20    0212.0000.2001    DYNAMIC      Gig0/1
+  20    0212.0000.20ed    DYNAMIC      Fa0/3
   30    0212.0000.2001    DYNAMIC      Gig0/1
+  30    0212.0000.20ef    DYNAMIC      Fa0/4
   50    0212.0000.2001    DYNAMIC      Gig0/1
+
 SW-HQ1#show cdp neighbors
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
                   S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
 Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
-SW-HQ2       Gig 0/2          142            S       2960        Gig 0/1
-R-HQ1        Gig 0/1          142            R       C2900       Gig 0/0
-R-HQ1        Gig 0/1          142            R       C2900       Gig 0/0.10
-R-HQ1        Gig 0/1          142            R       C2900       Gig 0/0.20
-R-HQ1        Gig 0/1          142            R       C2900       Gig 0/0.30
-R-HQ1        Gig 0/1          142            R       C2900       Gig 0/0.50
+SW-HQ2       Gig 0/2          133            S       2960        Gig 0/1
+R-HQ1        Gig 0/1          133            R       C2900       Gig 0/0
+R-HQ1        Gig 0/1          133            R       C2900       Gig 0/0.10
+R-HQ1        Gig 0/1          133            R       C2900       Gig 0/0.20
+R-HQ1        Gig 0/1          133            R       C2900       Gig 0/0.30
+R-HQ1        Gig 0/1          133            R       C2900       Gig 0/0.50
+
 SW-HQ1#show running-config
 Building configuration...
 
@@ -987,15 +981,9 @@ line vty 5 15
 !
 end
 
-
-SW-HQ1#
-
-
 ==================================================
 SW-HQ2
 ==================================================
-SW-HQ2>
-SW-HQ2>enable
 SW-HQ2#show vlan brief
 
 VLAN Name                             Status    Ports
@@ -1013,7 +1001,8 @@ VLAN Name                             Status    Ports
 1002 fddi-default                     active    
 1003 token-ring-default               active    
 1004 fddinet-default                  active    
-1005 trnet-default                    active    
+1005 trnet-default                    active
+
 SW-HQ2#show interfaces trunk
 Port        Mode         Encapsulation  Status        Native vlan
 Gig0/1      on           802.1q         trunking      1
@@ -1027,7 +1016,7 @@ Gig0/1      10,20,30,50
 Port        Vlans in spanning tree forwarding state and not pruned
 Gig0/1      10,20,30,50
 
-SW-HQ2>show ip interface brief
+SW-HQ2#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 FastEthernet0/1        unassigned      YES manual up                    up 
 FastEthernet0/2        unassigned      YES manual up                    up 
@@ -1056,7 +1045,8 @@ FastEthernet0/24       unassigned      YES manual down                  down
 GigabitEthernet0/1     unassigned      YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES manual down                  down 
 Vlan1                  unassigned      YES manual administratively down down
-SW-HQ2>show mac address-table dynamic
+
+SW-HQ2#show mac address-table dynamic
           Mac Address Table
 -------------------------------------------
 
@@ -1065,14 +1055,23 @@ Vlan    Mac Address       Type        Ports
 
    1    0212.0000.2032    DYNAMIC      Gig0/1
   10    0212.0000.2032    DYNAMIC      Gig0/1
+  20    0212.0000.2001    DYNAMIC      Gig0/1
   20    0212.0000.2032    DYNAMIC      Gig0/1
+  20    0212.0000.20f1    DYNAMIC      Fa0/1
+  30    0212.0000.2001    DYNAMIC      Gig0/1
   30    0212.0000.2032    DYNAMIC      Gig0/1
+  30    0212.0000.20f3    DYNAMIC      Fa0/2
+  30    0212.0000.20f5    DYNAMIC      Fa0/3
+  50    0212.0000.2001    DYNAMIC      Gig0/1
   50    0212.0000.2032    DYNAMIC      Gig0/1
+  50    0212.0000.20f9    DYNAMIC      Fa0/4
+
 SW-HQ2#show cdp neighbors
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
                   S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
 Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
-SW-HQ1       Gig 0/1          150            S       2960        Gig 0/2
+SW-HQ1       Gig 0/1          133            S       2960        Gig 0/2
+
 SW-HQ2#show running-config
 Building configuration...
 
@@ -1180,19 +1179,9 @@ line vty 5 15
 !
 end
 
-
-SW-HQ2#
-SW-HQ2#
-SW-HQ2#
-
-
 ==================================================
 SW-BR1
 ==================================================
-
-SW-BR1>
-SW-BR1>
-SW-BR1>enable
 SW-BR1#show vlan brief
 
 VLAN Name                             Status    Ports
@@ -1208,7 +1197,8 @@ VLAN Name                             Status    Ports
 1002 fddi-default                     active    
 1003 token-ring-default               active    
 1004 fddinet-default                  active    
-1005 trnet-default                    active    
+1005 trnet-default                    active
+
 SW-BR1#show interfaces trunk
 Port        Mode         Encapsulation  Status        Native vlan
 Gig0/1      on           802.1q         trunking      1
@@ -1226,7 +1216,7 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Gig0/1      60,70
 Gig0/2      60,70
 
-SW-BR1>show ip interface brief
+SW-BR1#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 FastEthernet0/1        unassigned      YES manual up                    up 
 FastEthernet0/2        unassigned      YES manual up                    up 
@@ -1255,7 +1245,8 @@ FastEthernet0/24       unassigned      YES manual down                  down
 GigabitEthernet0/1     unassigned      YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES manual up                    up 
 Vlan1                  unassigned      YES manual administratively down down
-SW-BR1>show mac address-table dynamic
+
+SW-BR1#show mac address-table dynamic
           Mac Address Table
 -------------------------------------------
 
@@ -1265,15 +1256,19 @@ Vlan    Mac Address       Type        Ports
    1    0212.0000.200d    DYNAMIC      Gig0/1
    1    0212.0000.20cd    DYNAMIC      Gig0/2
   60    0212.0000.200d    DYNAMIC      Gig0/1
+  60    0212.0000.20fb    DYNAMIC      Fa0/1
+  60    0212.0000.20fd    DYNAMIC      Fa0/2
   70    0212.0000.200d    DYNAMIC      Gig0/1
+
 SW-BR1#show cdp neighbors
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
                   S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
 Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
-R-BR1        Gig 0/1          144            R       C2900       Gig 0/0
-R-BR1        Gig 0/1          144            R       C2900       Gig 0/0.60
-R-BR1        Gig 0/1          144            R       C2900       Gig 0/0.70
-SW-BR2       Gig 0/2          144            S       2960        Gig 0/1
+SW-BR2       Gig 0/2          133            S       2960        Gig 0/1
+R-BR1        Gig 0/1          133            R       C2900       Gig 0/0
+R-BR1        Gig 0/1          133            R       C2900       Gig 0/0.60
+R-BR1        Gig 0/1          133            R       C2900       Gig 0/0.70
+
 SW-BR1#show running-config
 Building configuration...
 
@@ -1378,17 +1373,9 @@ line vty 5 15
 !
 end
 
-
-SW-BR1#
-SW-BR1#
-
-
 ==================================================
 SW-BR2
 ==================================================
-SW-BR2>
-SW-BR2>
-SW-BR2>enable
 SW-BR2#show vlan brief
 
 VLAN Name                             Status    Ports
@@ -1404,7 +1391,8 @@ VLAN Name                             Status    Ports
 1002 fddi-default                     active    
 1003 token-ring-default               active    
 1004 fddinet-default                  active    
-1005 trnet-default                    active    
+1005 trnet-default                    active
+
 SW-BR2#show interfaces trunk
 Port        Mode         Encapsulation  Status        Native vlan
 Gig0/1      on           802.1q         trunking      1
@@ -1418,7 +1406,7 @@ Gig0/1      60,70
 Port        Vlans in spanning tree forwarding state and not pruned
 Gig0/1      60,70
 
-SW-BR2>show ip interface brief
+SW-BR2#show ip interface brief
 Interface              IP-Address      OK? Method Status                Protocol 
 FastEthernet0/1        unassigned      YES manual up                    up 
 FastEthernet0/2        unassigned      YES manual up                    up 
@@ -1447,7 +1435,8 @@ FastEthernet0/24       unassigned      YES manual down                  down
 GigabitEthernet0/1     unassigned      YES manual up                    up 
 GigabitEthernet0/2     unassigned      YES manual down                  down 
 Vlan1                  unassigned      YES manual administratively down down
-SW-BR2>show mac address-table dynamic
+
+SW-BR2#show mac address-table dynamic
           Mac Address Table
 -------------------------------------------
 
@@ -1456,12 +1445,17 @@ Vlan    Mac Address       Type        Ports
 
    1    0212.0000.209a    DYNAMIC      Gig0/1
   60    0212.0000.209a    DYNAMIC      Gig0/1
+  70    0212.0000.200d    DYNAMIC      Gig0/1
   70    0212.0000.209a    DYNAMIC      Gig0/1
+  70    0212.0000.20ff    DYNAMIC      Fa0/1
+  70    0212.0000.2101    DYNAMIC      Fa0/2
+
 SW-BR2#show cdp neighbors
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
                   S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
 Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID
-SW-BR1       Gig 0/1          178            S       2960        Gig 0/2
+SW-BR1       Gig 0/1          133            S       2960        Gig 0/2
+
 SW-BR2#show running-config
 Building configuration...
 
@@ -1562,13 +1556,3 @@ line vty 5 15
 !
 !
 end
-
-
-SW-BR2#
-SW-BR2#
-SW-BR2#
-SW-BR2#
-SW-BR2#
-SW-BR2#
-SW-BR2#
-SW-BR2#

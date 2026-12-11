@@ -249,8 +249,8 @@ def build_html(group_id: str, members: list[tuple[str, str]], tests_status: str)
   <h2>12. ACL Summary</h2>
   <p><strong>1. <code>R-BR1</code> — <code>ACL-BRANCH-STUDENTS</code> (applied <code>in</code> on <code>G0/0.70</code>):</strong></p>
   <pre>ip access-list extended ACL-BRANCH-STUDENTS
- permit udp any any eq bootps
  deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit udp any any eq bootps
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
  permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
@@ -270,7 +270,8 @@ def build_html(group_id: str, members: list[tuple[str, str]], tests_status: str)
 
   <h2>14. Troubleshooting Results</h2>
   <ul>
-    <li><strong>DHCP behind inbound ACLs:</strong> Extended ACLs applied inbound on <code>R-BR1 G0/0.70</code> and <code>R-HQ1 G0/0.20</code> require <code>permit udp any any eq bootps</code> at the top so DHCPDISCOVER/DHCPREQUEST broadcasts from <code>0.0.0.0</code> are not dropped before reaching the router DHCP server.</li>
+    <li><strong>DHCP behind inbound ACLs:</strong> Extended ACLs applied inbound on <code>R-BR1 G0/0.70</code> and <code>R-HQ1 G0/0.20</code> require <code>permit udp any any eq bootps</code> so DHCPDISCOVER/DHCPREQUEST broadcasts from <code>0.0.0.0</code> are not dropped before reaching the router DHCP server.</li>
+    <li><strong>ACL line order on <code>R-BR1</code>:</strong> With <code>permit udp any any eq bootps</code> above <code>deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255</code>, Branch Students could still send UDP port 67 traffic to the Admin subnet, breaking the &ldquo;deny all IP traffic&rdquo; rule. The deny was moved to line 10. DHCP still works because broadcasts (<code>0.0.0.0 &rarr; 255.255.255.255</code>) and renewals to <code>192.168.70.1</code> never match it; verified with <code>ipconfig /renew</code> on <code>BR-PC3</code>/<code>BR-PC4</code> and the ACL hit counters.</li>
     <li><strong>NAT ACL preservation:</strong> Standard ACL <code>1</code> on <code>R-HQ2</code> is dedicated to PAT overload and was kept unmodified while adding security ACLs on <code>R-BR1</code> and <code>R-HQ1</code>.</li>
     <li><strong>Packet Tracer CLI pagination:</strong> <code>terminal length 0</code> is unsupported in Packet Tracer IOS; long outputs (<code>show ip route</code>, switch <code>show ip interface brief</code>) require paging via Spacebar before issuing subsequent commands.</li>
   </ul>
@@ -283,10 +284,12 @@ def render_pdf(html_path: Path, pdf_path: Path) -> None:
     browsers = [
         Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
         Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        *(Path(p) for p in map(shutil.which, ("google-chrome-stable", "google-chrome", "chromium",
+                                              "chromium-browser", "microsoft-edge")) if p),
     ]
     browser = next((b for b in browsers if b.exists()), None)
     if not browser:
-        raise RuntimeError("Neither Google Chrome nor Microsoft Edge was found for PDF rendering.")
+        raise RuntimeError("No Chrome, Chromium, or Edge browser was found for PDF rendering.")
 
     with tempfile.TemporaryDirectory(prefix="pt_pdf_") as profile_dir:
         cmd = [
