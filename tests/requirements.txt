@@ -1,0 +1,4 @@
+pytest
+twofish
+pybatfish
+packet-tracer-mcp @ git+https://github.com/YanamiAnnaForensic/packet-tracer-mcp@8bd4ebc5b9c29d644239f74f9eb588dfc4b2ec6c

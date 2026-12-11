@@ -10,9 +10,10 @@ R-BR1>
 R-BR1>enable
 R-BR1#configure terminal
 Enter configuration commands, one per line.  End with CNTL/Z.
+R-BR1(config)#no ip access-list extended ACL-BRANCH-STUDENTS
 R-BR1(config)#ip access-list extended ACL-BRANCH-STUDENTS
-R-BR1(config-ext-nacl)# permit udp any any eq bootps
 R-BR1(config-ext-nacl)# deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+R-BR1(config-ext-nacl)# permit udp any any eq bootps
 R-BR1(config-ext-nacl)# permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
 R-BR1(config-ext-nacl)# permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
 R-BR1(config-ext-nacl)# permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain

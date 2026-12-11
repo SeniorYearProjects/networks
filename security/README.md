@@ -5,8 +5,8 @@ Project file: `EnterpriseNetwork_Part4.pkt` (built on `../services/EnterpriseNet
 ## Summary of Changes
 
 - **Branch Students ACL (`ACL-BRANCH-STUDENTS` on `R-BR1` `G0/0.70` inbound):**
-  - Permits DHCP (`udp eq bootps`) so `BR-PC3` and `BR-PC4` continue to receive leases from `R-BR1`.
-  - Denies all IP traffic from `192.168.70.0/24` to Administration (`192.168.10.0/24`).
+  - Denies all IP traffic from `192.168.70.0/24` to Administration (`192.168.10.0/24`). This line must come first: if `permit udp any any eq bootps` is above it, students can still send UDP port 67 traffic to Admin.
+  - Permits DHCP (`udp eq bootps`) so `BR-PC3` and `BR-PC4` continue to receive leases from `R-BR1`. DHCP broadcasts (`0.0.0.0` to `255.255.255.255`) and renewals to `192.168.70.1` never match the deny above.
   - Explicitly permits HTTP (`tcp eq 80`) and DNS (`udp/tcp eq 53`) to `DNS-WEB` (`192.168.50.10`).
   - Permits remaining non-Admin traffic (including Internet access to `198.51.100.10`).
 - **Engineering ACL (`ACL-ENGINEERING` on `R-HQ1` `G0/0.20` inbound):**
@@ -23,9 +23,10 @@ Project file: `EnterpriseNetwork_Part4.pkt` (built on `../services/EnterpriseNet
 ```text
 enable
 configure terminal
+no ip access-list extended ACL-BRANCH-STUDENTS
 ip access-list extended ACL-BRANCH-STUDENTS
- permit udp any any eq bootps
  deny ip 192.168.70.0 0.0.0.255 192.168.10.0 0.0.0.255
+ permit udp any any eq bootps
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq www
  permit udp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
  permit tcp 192.168.70.0 0.0.0.255 host 192.168.50.10 eq domain
