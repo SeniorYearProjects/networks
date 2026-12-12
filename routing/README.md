@@ -84,3 +84,138 @@ R-HQ2# ping 198.51.100.10
 ```
 
 The ping to `198.51.100.10` is still not configured.
+
+
+R-HQ1
+
+```
+enable
+configure terminal
+hostname R-HQ1
+no ip domain-lookup
+
+interface GigabitEthernet0/0
+ description Trunk to SW-HQ1
+ no ip address
+ no shutdown
+interface GigabitEthernet0/0.10
+ description ADMIN
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface GigabitEthernet0/0.20
+ description ENGINEERING
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+interface GigabitEthernet0/0.30
+ description IT
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+interface GigabitEthernet0/0.50
+ description SERVERS
+ encapsulation dot1Q 50
+ ip address 192.168.50.1 255.255.255.0
+
+interface GigabitEthernet0/1
+ description WAN to R-HQ2
+ ip address 10.0.0.5 255.255.255.252
+ no shutdown
+
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.0.255 area 0
+ network 192.168.50.0 0.0.0.255 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0.10
+ passive-interface GigabitEthernet0/0.20
+ passive-interface GigabitEthernet0/0.30
+ passive-interface GigabitEthernet0/0.50
+end
+write memory
+```
+R-HQ2 (edge router)
+
+```
+enable
+configure terminal
+hostname R-HQ2
+no ip domain-lookup
+
+interface GigabitEthernet0/0
+ description WAN to R-HQ1
+ ip address 10.0.0.6 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description WAN to R-BR1
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description Link to R-ISP
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+
+router ospf 1
+ router-id 2.2.2.2
+ network 10.0.0.4 0.0.0.3 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ default-information originate
+end
+write memory
+```
+R-BR1
+
+```
+enable
+configure terminal
+hostname R-BR1
+no ip domain-lookup
+
+interface GigabitEthernet0/0
+ description Trunk to SW-BR1
+ no ip address
+ no shutdown
+interface GigabitEthernet0/0.60
+ description BRANCH-STAFF
+ encapsulation dot1Q 60
+ ip address 192.168.60.1 255.255.255.0
+interface GigabitEthernet0/0.70
+ description BRANCH-STUDENTS
+ encapsulation dot1Q 70
+ ip address 192.168.70.1 255.255.255.0
+
+interface GigabitEthernet0/1
+ description WAN to R-HQ2
+ ip address 10.0.0.2 255.255.255.252
+ no shutdown
+
+router ospf 1
+ router-id 3.3.3.3
+ network 192.168.60.0 0.0.0.255 area 0
+ network 192.168.70.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0.60
+ passive-interface GigabitEthernet0/0.70
+end
+write memory
+```
+R-ISP (no OSPF, by design)
+
+```
+enable
+configure terminal
+hostname R-ISP
+no ip domain-lookup
+
+interface GigabitEthernet0/0
+ description Link to R-HQ2
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description Link to INTERNET-SERVER
+ ip address 198.51.100.1 255.255.255.0
+ no shutdown
+end
+write memory
